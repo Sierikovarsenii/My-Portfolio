@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про себе</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        :root{
+  --bg:#f6f8fb;
+  --card:#fff;
+  --box1: gray;
+  --box2: gray;
+  --text:#000000;
+  --accent:#ffffff;
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(20,33,61,0.08);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --box1: darkcyan;
+  --box2: darkcyan;
+  --text:#ffffff;
+  --accent:#6ee7b7;
+  --muted:#94a3b8;
+  --shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+  .btn.secondary{background:indianred;color:var(--accent);border:1px solid black rgba(0,0,0,0.06)}
+
+body {
+    background-color: var(--bg);
+}
+
+textarea {
+    display: flex;
+    font: 1em sans-serif;
+    background-color: var(--card);
+    justify-content: center;
+    margin: 0% auto;
+    width: auto;
+    font-size: 16px;
+}
+
+::placeholder {
+    color: var(--text);
+}
+
+.paragraph {
+    text-align: center;
+}
+
+h2 {
+    font: 1em sans-serif;
+}
+
+h4, .bigtext {
+    margin: 5%;
+    background-color: white;
+    border-radius: 50%;
+    text-align: center;
+}
+
+img {
+    margin-top: 10%;
+    margin-left: 25%;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 1px solid black;
+}
+
+button, .btn {
+font: 1em sans-serif;
+font-size: 30px;
+background-color: indianred;
+border: 2px solid black;
+color: rgb(255, 255, 255);
+margin: 5% auto;
+display: flex;
+cursor: pointer;
+align-items: center;
+padding: 10px 10px;
+text-align: center;
+border-radius: 40%;
+}
+
+.btn2 {
+    padding: 10px 47px;
+}
+
+.btn3 {
+    padding: 10px 60px;
+}
+
+.btn4 {
+    padding: 10px 60px;
+}
+
+.blue-hidden {
+    color: blue;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1% auto;
+}
+
+.box1 {
+background-color: var(--box1);
+height: 900px;
+width: 300px;
+border: 1px solid black;
+border-top-left-radius: 10%;
+border-bottom-left-radius: 10%;
+}
+
+.box2 {
+background-color: var(--box2);
+height: 900px;
+width: 600px;
+border: 1px solid black;
+border-top-right-radius: 10%;
+border-bottom-right-radius: 10%;
+}
+
+.lastupdate {
+    text-align: center;
+}
+
+.avatar-style {
+  display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 150px; 
+}
+
+@media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .box1, .box2 {
+      width: 90%;
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+  
+    img {
+      margin: 20px auto;
+      display: block;
+    }
+  
+    button, .btn {
+      font-size: 18px;
+      padding: 8px 16px;
+      margin: 10px auto;
+      border-radius: 20px;
+    }
+  
+    textarea {
+    display: flex;
+    width: 100%;
+    font-size: 16px;
+    justify-content: center;
+    width: 95%;
+    height: 200px;
+    }
+  
+    h1, h2, h3, h4 {
+      text-align: center;
+    }
+  }
+  
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+      flex-direction: column;
+    }
+  
+    .box1, .box2 {
+width: 80%;
+height: auto;
+border-top-right-radius: 10%;
+border-top-left-radius: 10%;
+border-bottom-right-radius: 10%;
+border-bottom-left-radius: 10%;
+    }
+  
+    button, .btn {
+      font-size: 22px;
+    }
+  }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="box1"><img src="My avatar.png" alt="Аватар" class="avatar-style">
+        <div>
+            <h1 class="paragraph">Арсеній Сєріков</h1>
+            <h2>Я створюю сайти та експериментую з AI. Я тут, щоб зробити свій міні-Netflix</h2>
+        </div>
+    <!-- <a class="btn" href="">Завантажити CV</a>
+    <a class="btn" href="">Тінь/Світло</a>
+    <a class="btn" href="">Написати</a>
+    <a class="btn" href="">Перегляд</a> -->
+    <button type="button" class="btn">Завантажити CV</button>
+    <button type="button" class="btn btn2 btn secondary" onclick="changeColor()" id="themeBtn">Тінь/Світло</button>
+    <button type="button" class="btn btn3">Написати</button>
+    <button type="button" class="btn btn4">Перегляд</button>
+    <div>
+        <h2>Вік: 17</h2>
+        <h2>Місто: Харків</h2>
+        <h2>Улюблений жанр: інформаційний та пізнавальний</h2>
+    </div>
+    <div>
+        <h3>Мови програмування:</h3>
+        <h4>HTML</h4>
+        <h4>CSS</h4>
+        <h4>JAVASCRIPT</h4>
+        <h4>PYTHON</h4>
+    </div>
+    </div>
+    <div class="box2">
+        <div><h1 class="paragraph">Мій cайт-візитка!</h1></div>
+        <div><h1>Про мене:</h1></div>
+        <div><h1>Мене звати Арсеній Сєріков! Наразі навчають на курсі Python. Люблю програмувати, творю якісь сайти.</h1></div>
+        <div>
+            <h1 class="paragraph">Мій портфоліо!</h1>
+            <h2 class="bigtext">Проєкт: Ступені цифр та чисел</h2><h2 class="bigtext">Проєкт: Меню Майнкрафт</h2>
+        </div>
+        <div>
+        <div><textarea name="name" id="name" cols="72" rows="7" placeholder="Ваше ім'я"></textarea></div>
+        <div><textarea name="email" id="email" cols="72" rows="7" placeholder="Email"></textarea></div>
+        <div><textarea name="text" id="text" cols="72" rows="7" placeholder="Повідомлення"></textarea></div>
+    </div>
+    <div>
+        <p class="lastupdate">Останнє оновлення: 15.12.2025 20:24</p>
+    </div>
+    </div>
+    </div>
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+});
+    </script>
+</body>
+</html>
