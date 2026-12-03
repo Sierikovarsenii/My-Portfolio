@@ -23,7 +23,7 @@
   --box1: darkcyan;
   --box2: darkcyan;
   --text:#ffffff;
-  --accent:#6ee7b7;
+  --accent: #000000;
   --muted:#94a3b8;
   --shadow: 0 6px 18px rgba(0,0,0,0.6);
 }
@@ -56,10 +56,14 @@ h2 {
     font: 1em sans-serif;
 }
 
+.projectlist {
+  font: 1.5em sans-serif;
+}
+
 h4, .bigtext {
     margin: 5%;
     background-color: white;
-    border-radius: 50%;
+    border-radius: 25%;
     text-align: center;
 }
 
@@ -139,6 +143,10 @@ border-bottom-right-radius: 10%;
     width: 150px; 
 }
 
+a {
+  text-decoration: none;
+}
+
 @media (max-width: 768px) {
     .container {
       flex-direction: column;
@@ -203,16 +211,15 @@ border-bottom-left-radius: 10%;
     <div class="box1"><img src="data:image/jpeg;base64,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" alt="Аватар" class="avatar-style">
         <div>
             <h1 class="paragraph">Арсеній Сєріков</h1>
-            <h2>Я створюю сайти та експериментую з AI.</h2>
+            <h2>Я створюю веб-сайти та експериментую з AI.</h2>
         </div>
     <!-- <a class="btn" href="">Завантажити CV</a>
     <a class="btn" href="">Тінь/Світло</a>
     <a class="btn" href="">Написати</a>
     <a class="btn" href="">Перегляд</a> -->
-    <button type="button" class="btn">Завантажити CV</button>
+    <!-- <button type="button" class="btn">Завантажити CV</button> -->
     <button type="button" class="btn btn2 btn secondary" onclick="changeColor()" id="themeBtn">Тінь/Світло</button>
-    <button type="button" class="btn btn3">Написати</button>
-    <button type="button" class="btn btn4">Перегляд</button>
+    <a href="https://t.me/arseniisierikov" target="_blank"><button type="button" class="btn btn3">Написати</button></a>
     <div>
         <h2>Рік народження: 2008</h2>
         <h2>Місто: Харків</h2>
@@ -225,22 +232,24 @@ border-bottom-left-radius: 10%;
         <h4>JAVASCRIPT</h4>
         <h4>PYTHON</h4>
     </div>
+    <h3 class="paragraph">БУДЬ ЛАСКА:</h3>
+    <h5 class="paragraph">Писати лише з 10:00-22:00. В інший час я не відповідаю;</h5>
+    <h5 class="paragraph">Якщо це спам або сумнівні пропозиції: БАН. Майте на увазі!</h5>
     </div>
     <div class="box2">
         <div><h1 class="paragraph">Мій cайт-візитка!</h1></div>
         <div><h1>Про мене:</h1></div>
-        <div><h1>Мене звати Арсеній Сєріков! Люблю програмувати, творю якісь сайти.</h1></div>
+        <div><h1>Мене звати Арсеній Сєріков! Люблю програмувати, творю сучасні веб-сайти.</h1></div>
         <div>
-            <h1 class="paragraph">Мій портфоліо!</h1>
-            <h2 class="bigtext">Проєкт: Веб-сайт ККЗ &laquo;Україна&raquo;</h2><h2 class="bigtext">Проєкт: Інтернет-магазин</h2>
+            <h1 class="paragraph">Моє портфоліо!</h1>
+            <a href="https://sierikovarsenii.github.io/kkz-ukraine-website/" target="_blank"><h2 class="bigtext projectlist">Веб-сайт ККЗ &laquo;Україна&raquo;</h2></a>
+            <a href="https://sierikovarsenii.github.io/NewYear/" target="_blank"><h2 class="bigtext projectlist">Новорічне меню</h2></a>
+            <h2 class="bigtext projectlist">Список буде поповнюватися пізніше...</h2>
         </div>
         <div>
-        <div><textarea name="name" id="name" cols="72" rows="7" placeholder="Ваше ім'я"></textarea></div>
-        <div><textarea name="email" id="email" cols="72" rows="7" placeholder="Email"></textarea></div>
-        <div><textarea name="text" id="text" cols="72" rows="7" placeholder="Повідомлення"></textarea></div>
     </div>
     <div>
-        <p class="lastupdate">Останнє оновлення: 02.12.2026 23:00</p>
+        <p class="lastupdate">Останнє оновлення: 03.12.2026 22:38</p>
     </div>
     </div>
     </div>
