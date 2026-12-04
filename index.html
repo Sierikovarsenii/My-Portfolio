@@ -32,10 +32,22 @@
   --shadow: 0 6px 18px rgba(0,0,0,0.6);
 }
 
+@keyframes fadeIn {
+  from {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
   .btn.secondary{background:var(--bgbutton);color:var(--accent);border:1px solid white rgba(255, 255, 255, 0.06)}
 
 body {
     background-color: var(--bg);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 ::placeholder {
@@ -45,6 +57,7 @@ body {
 .paragraph {
     text-align: center;
     color: var(--text);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 h2 {
@@ -61,10 +74,12 @@ h4, .bigtext {
     color: var(--accent);
     border-radius: 50%;
     text-align: center;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 .colortext {
   color: var(--text);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 .padding {
@@ -93,6 +108,7 @@ align-items: center;
 padding: 10px 10px;
 text-align: center;
 border-radius: 40%;
+transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 .btn2 {
@@ -125,6 +141,7 @@ width: 300px;
 border: 1px solid var(--accent);
 border-top-left-radius: 10%;
 border-bottom-left-radius: 10%;
+transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 .box2 {
@@ -134,11 +151,13 @@ width: 600px;
 border: 1px solid var(--accent);
 border-top-right-radius: 10%;
 border-bottom-right-radius: 10%;
+transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 .lastupdate {
     text-align: center;
     color: var(--accent);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 .avatar-style {
@@ -155,6 +174,7 @@ a {
 
 .aboutme {
   font: 1.5em sans-serif;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
 }
 
 h3 {
@@ -189,6 +209,7 @@ h3 {
     h1, h2, h3, h4, p {
       text-align: center;
       color: var(--accent);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease;
     }
   }
   
@@ -254,7 +275,7 @@ border-bottom-left-radius: 10%;
         <div>
     </div>
     <div>
-        <p class="lastupdate">Останнє оновлення: 04.12.2026 16:12</p>
+        <p class="lastupdate">Останнє оновлення: 04.12.2026 22:54</p>
     </div>
     </div>
     </div>
