@@ -47,17 +47,13 @@
 
 body {
     background-color: var(--bg);
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
-}
-
-::placeholder {
-    color: var(--text);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
 }
 
 .paragraph {
     text-align: center;
     color: var(--text);
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
 }
 
 h2 {
@@ -74,12 +70,12 @@ h4, .bigtext {
     color: var(--accent);
     border-radius: 50%;
     text-align: center;
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
 }
 
 .colortext {
   color: var(--text);
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
 }
 
 .padding {
@@ -108,7 +104,15 @@ align-items: center;
 padding: 10px 10px;
 text-align: center;
 border-radius: 40%;
-transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease;
+box-sizing: border-box;
+transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease, box-shadow 2s ease;
+}
+
+.btn:hover {
+  background-color: var(--bgline);
+  color: var(--text);
+  box-shadow: 0 6px 25px var(--text);
+  transform: translateY(-5px);
 }
 
 .btn2 {
@@ -141,7 +145,7 @@ width: 300px;
 border: 1px solid var(--accent);
 border-top-left-radius: 10%;
 border-bottom-left-radius: 10%;
-transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease;
+transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease, box-shadow 2s ease;
 }
 
 .box2 {
@@ -151,13 +155,13 @@ width: 600px;
 border: 1px solid var(--accent);
 border-top-right-radius: 10%;
 border-bottom-right-radius: 10%;
-transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease;
+transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease, box-shadow 2s ease;
 }
 
 .lastupdate {
     text-align: center;
     color: var(--accent);
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
 }
 
 .avatar-style {
@@ -174,7 +178,7 @@ a {
 
 .aboutme {
   font: 1.5em sans-serif;
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
 }
 
 h3 {
@@ -209,7 +213,7 @@ h3 {
     h1, h2, h3, h4, p {
       text-align: center;
       color: var(--accent);
-    transition: background-color 2s ease, color 2s ease, transform 2s ease;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
     }
   }
   
@@ -275,16 +279,62 @@ border-bottom-left-radius: 10%;
         <div>
     </div>
     <div>
-        <p class="lastupdate">Останнє оновлення: 04.12.2026 23:07</p>
+        <p class="lastupdate" id="lastupdate">Останнє оновлення: завантаження...</p>
     </div>
     </div>
     </div>
     <script>
-        const themeBtn = document.getElementById('themeBtn');
+      const username = 'Sierikovarsenii';
+      const repoName = 'My-Portfolio';
+      const url = 'https://github.com';
+      const apiUrl = `https://github.com{username}/${repoName}/commits?per_page=1`;
+
+fetch(apiUrl)
+  .then(response => {
+    if (!response.ok) throw new Error('Помилка завантаження');
+    return response.json();
+  })
+  .then(data => {
+    const commitDate = new Date(data[0].commit.committer.date);
+    const formattedDate = commitDate.toLocaleString('uk-UA', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).replace(',', '');
+    
+    document.getElementById('lastUpdate').textContent = `Останнє оновлення: ${formattedDate}`;
+  })
+  .catch(() => {
+    document.getElementById('lastUpdate').textContent = 'Останнє оновлення: нещодавно';
+  });
+
+
+
+  const themeBtn = document.getElementById('themeBtn');
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+}
+
 themeBtn.addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
-  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  const nextTheme = cur === 'dark' ? 'light' : 'dark';
+  
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  localStorage.setItem('theme', nextTheme);
 });
+
+
+      // const themeBtn = document.getElementById('themeBtn');
+      // themeBtn.addEventListener('click', () => {
+      //   const cur = document.documentElement.getAttribute('data-theme');
+      //   document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      // });
     </script>
+    
+    
 </body>
 </html>
