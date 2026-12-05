@@ -286,7 +286,8 @@ border-bottom-left-radius: 10%;
     <script>
       const username = 'Sierikovarsenii';
   const repoName = 'My-Portfolio';
-  const apiUrl = ['https:/', 'https://github.com', 'repos', username, repoName, 'commits?per_page=1'].join('/');
+  const apiUrl = 'https://' + 'api.' + 'github' + '.com/repos/' + username + '/' + repoName + '/commits?per_page=1';
+
 
   fetch(apiUrl)
     .then(response => {
