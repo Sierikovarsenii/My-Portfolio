@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про себе</title>
+    <style>
+        :root{
+  --bg:#f6f8fb;
+  --bgbutton: red;
+  --bgline: white;
+  --card:#fff;
+  --box1: #d1d5db;
+  --box2: #d1d5db;
+  --text:#000000;
+  --accent:#000000;
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(20,33,61,0.08);
+  --radius:12px;
+}
+[data-theme="dark"]{
+  --bg:#0f1724;
+  --bgbutton: darkred;
+  --bgline: black;
+  --card:#0b1220;
+  --box1: darkcyan;
+  --box2: darkcyan;
+  --text:#ffffff;
+  --accent: #ffffff;
+  --muted:#94a3b8;
+  --shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+@keyframes fadeIn {
+  from {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+  .btn.secondary{background:var(--bgbutton);color:var(--accent);border:1px solid white rgba(255, 255, 255, 0.06)}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+}
+
+.paragraph {
+    text-align: center;
+    color: var(--text);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+}
+
+h2 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font: 1em sans-serif;
+}
+
+.projectlist1 {
+  font: 1.125em sans-serif;
+}
+
+.projectlist2 {
+  font: 1.125em sans-serif;
+}
+
+h4, .bigtext {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  margin: 4%;
+    background-color: var(--bgline);
+    color: var(--accent);
+    border-radius: 25px;
+    text-align: center;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+}
+
+img {
+    margin-top: 10%;
+    margin-left: 25%;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 1px solid black;
+}
+
+button, .btn {
+font: 1em sans-serif;
+font-size: 30px;
+border: 2px solid var(--accent);
+color: var(--accent);
+margin: 4% auto;
+display: flex;
+cursor: pointer;
+align-items: center;
+padding: 10px 10px;
+text-align: center;
+border-radius: 50px;
+box-sizing: border-box;
+transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease, box-shadow 2s ease;
+}
+
+.btn:hover {
+  background-color: var(--bgline);
+  color: var(--text);
+  box-shadow: 0 6px 25px var(--text);
+  transform: translateY(-5px);
+}
+
+.projectlist1:hover {
+  background-color: var(--bgline);
+  color: var(--text);
+  box-shadow: 0 6px 25px var(--text);
+  transform: translateY(-5px);
+}
+
+.btn1 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 10px 34px;
+    width: 280px;
+    justify-content: center;
+}
+
+.btn2 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 10px 47px;
+    width: 280px;
+    justify-content: center;
+}
+
+.btn3 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 10px 60px;
+    width: 280px;
+    justify-content: center;
+}
+
+.blue-hidden {
+    color: blue;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1% auto;
+}
+
+.box1 {
+background-color: var(--box1);
+height: 900px;
+width: 300px;
+border: 1px solid var(--accent);
+border-top-left-radius: 10%;
+border-bottom-left-radius: 10%;
+transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease, box-shadow 2s ease;
+}
+
+.box2 {
+background-color: var(--box2);
+height: 900px;
+width: 600px;
+border: 1px solid var(--accent);
+border-top-right-radius: 10%;
+border-bottom-right-radius: 10%;
+transition: background-color 2s ease, color 2s ease, transform 2s ease, border 2s ease, box-shadow 2s ease;
+}
+
+.lastupdate {
+    text-align: center;
+    color: var(--accent);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+}
+
+.avatar-style {
+  display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 150px; 
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.hktfk {
+  text-decoration: underline;
+  transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+}
+
+.hktfk:hover {
+  box-shadow: 0 6px 25px var(--text);
+  transform: translateY(-5px);
+}
+
+.aboutme {
+  font: 1.5em sans-serif;
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+}
+
+h3 {
+  font-weight: lighter;
+}
+
+@media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .box1, .box2 {
+      width: 90%;
+      height: auto;
+      border-radius: 20px;
+      margin-bottom: 0px;
+    }
+  
+    img {
+      margin: 20px auto;
+      display: block;
+    }
+  
+    button, .btn {
+      font-size: 18px;
+      padding: 8px 16px;
+      margin: 10px auto;
+      border-radius: 50px;
+    }
+  
+    h1, h2, h3, h4, p {
+      text-align: center;
+      color: var(--accent);
+    transition: background-color 2s ease, color 2s ease, transform 2s ease, box-shadow 2s ease;
+    }
+  }
+  
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+      flex-direction: column;
+    }
+  
+    .box1, .box2 {
+width: 80%;
+height: auto;
+border-top-right-radius: 10%;
+border-top-left-radius: 10%;
+border-bottom-right-radius: 10%;
+border-bottom-left-radius: 10%;
+    }
+  
+    button, .btn {
+      font-size: 22px;
+    }
+  }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="box1"><img src="data:image/jpeg;base64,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" alt="Аватар" class="avatar-style">
+        <div>
+            <h1 class="paragraph" data-lang="name">Арсеній Сєріков</h1>
+            <h3 class="paragraph" data-lang="description">Маєш ідею чи пропозицію стосовно вебсайту? Тоді ти за адресою!</h3>
+
+        </div>
+    <button type="button" class="btn btn1 secondary" onclick="changeLang()" id="langBtn">EN</button>
+    <button type="button" class="btn btn2 btn secondary" onclick="changeColor()" id="themeBtn" data-lang="themeBtn">Змінити тему</button>
+    <button type="button" class="btn btn3 btn secondary" data-lang="write" onclick="window.open('https://t.me/arseniisierikov', '_blank', 'noopener noreferrer')">Написати➤</button>
+    <div>
+        <h3 class="paragraph" data-lang="country">Слава Україні!💙💛</h3>
+    </div>
+    <div>
+        <h4>HTML</h4>
+        <h4>CSS</h4>
+        <h4>JAVASCRIPT</h4>
+        <h4>PYTHON</h4>
+    </div>
+    <h3 class="paragraph" data-lang="time">Бажано писати в будні 10:00–22:00 (EET / UTC+2).</h3>
+    <h3 class="paragraph" data-lang="open">Відкритий до цікавих ідей та нових проєктів!</h3>
+    </div>
+    <div class="box2">
+        <div><h1 class="paragraph" data-lang="mainTitle">Мій cайт-візитка!</h1></div>
+        <div><h2 class="paragraph aboutme" data-lang="aboutTitle">Про мене:</h2></div>
+        <div><h3 class="paragraph" data-lang="aboutText">Вітаю, мене звати Арсеній Сєріков! Люблю програмувати, створюю сучасні вебсайти та працюю над їхнім розвитком. Поєдную інженерію із веброзробкою.</h3></div>
+        <div>
+            <h2 class="paragraph aboutme" data-lang="projectsTitle">Мої проєкти:</h2>
+            <a href="https://sierikovarsenii.github.io/kkz-ukraine-website/" target="_blank"><h3 class="bigtext projectlist1" data-lang="proj1">Вебсайт ККЗ &laquo;Україна&raquo;</h3></a>
+            <a href="https://sierikovarsenii.github.io/NewYear/" target="_blank"><h3 class="bigtext projectlist1" data-lang="proj2">Новорічне меню</h3></a>
+            <h2 class="bigtext projectlist2" data-lang="proj3">Нові проєкти будуть згодом...</h2>
+        </div>
+        <div>
+    </div>
+    <div>
+        <p class="lastupdate" id="lastUpdate">Останнє оновлення: завантаження...</p>
+    </div>
+    </div>
+    </div>
+    <script>
+      const username = 'sierikovarsenii';
+  const repoName = 'My-Portfolio';
+  const apiUrl = 'https://' + 'api.' + 'github' + '.com/repos/' + username + '/' + repoName + '/commits?per_page=1';
+
+  fetch(apiUrl)
+    .then(response => {
+      if (!response.ok) throw new Error('Помилка завантаження');
+      return response.json();
+    })
+    .then(data => {
+      const commitDate = new Date(data[0].commit.committer.date);
+      const formattedDate = commitDate.toLocaleString('uk-UA', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).replace(',', '');
+
+      const prefix = localStorage.getItem('lang') === 'en' ? 'Last updated: ' : 'Останнє оновлення: ';
+      document.getElementById('lastUpdate').textContent = prefix + formattedDate;
+    })
+    .catch(() => {
+      const modDate = new Date(document.lastModified);
+      const formattedMod = modDate.toLocaleString('uk-UA', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).replace(',', '');
+
+      const prefix = localStorage.getItem('lang') === 'en' ? 'Last updated: ' : 'Останнє оновлення: ';
+      document.getElementById('lastUpdate').textContent = prefix + formattedMod;
+    });
+
+
+const themeBtn = document.getElementById('themeBtn');
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+}
+
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const nextTheme = cur === 'dark' ? 'light' : 'dark';
+  
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  localStorage.setItem('theme', nextTheme);
+});
+
+
+const translations = {
+            ua: {
+                langBtn: "EN",
+                name: "Арсеній Сєріков",
+                description: "Маєш ідею чи пропозицію стосовно вебсайту? Тоді ти за адресою!",
+                themeBtn: "Змінити тему",
+                write: "Написати➤",
+                country: "Слава Україні!💙💛",
+                time: "Бажано писати в будні 10:00–22:00 (EET / UTC+2).",
+                open: "Відкритий до цікавих ідей та нових проєктів!",
+                mainTitle: "Мій сайт-візитка!",
+                aboutTitle: "Про мене:",
+                aboutText: "Вітаю, мене звати Арсеній Сєріков! Люблю програмувати, створюю сучасні вебсайти та працюю над їхнім розвитком. Поєдную інженерію із веброзробкою.",
+                projectsTitle: "Мої проєкти:",
+                proj1: "Вебсайт ККЗ &laquo;Україна&raquo;",
+                proj2: "Новорічне меню",
+                proj3: "Нові проєкти будуть згодом...",
+            },
+            en: {
+                langBtn: "UA",
+                name: "Arsenii Sierikov",
+                description: "Have an idea or suggestion regarding a website? Then you’ve come to the right place!",
+                themeBtn: "Switch theme",
+                theme: "Dark/Light",
+                write: "Message➤",
+                country: "Glory to Ukraine!💙💛",
+                time: "Best time to message: weekdays 10:00–22:00 (EET / UTC+2).",
+                open: "Open to interesting ideas and new projects!",
+                mainTitle: "My Portfolio Card!",
+                aboutTitle: "About me:",
+                aboutText: "Hello, my name is Arsenii Sierikov! I love programming, creating modern websites, and working on their development. I combine engineering with web development.",
+                projectsTitle: "My projects:",
+                proj1: 'KKZ "Ukraina" Website',
+                proj2: "New Year Menu",
+                proj3: "New projects coming soon...",
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'ua';
+
+function applyLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+
+    document.getElementById("langBtn").textContent = translations[lang].langBtn;
+
+    document.querySelectorAll("[data-lang]").forEach(el => {
+        const key = el.getAttribute("data-lang");
+        if (translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+        }
+    });
+
+    const updateEl = document.getElementById("lastUpdate");
+    if (updateEl) {
+        if (lang === "en") {
+            updateEl.textContent = updateEl.textContent
+                .replace("Останнє оновлення:", "Last updated:")
+                .replace("завантаження...", "loading...")
+                .replace("нещодавно", "recently");
+        } else {
+            updateEl.textContent = updateEl.textContent
+                .replace("Last updated:", "Останнє оновлення:")
+                .replace("loading...", "завантаження...")
+                .replace("recently", "нещодавно");
+        }
+    }
+}
+
+function changeLang() {
+    const nextLang = currentLang === "ua" ? "en" : "ua";
+    applyLang(nextLang);
+}
+
+if (currentLang === 'en') {
+    applyLang('en');
+}
+    </script>
+    
+    
+</body>
+</html>
